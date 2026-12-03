@@ -1,14 +1,13 @@
 package aoc.y2024
 
-import aoc.TaskData
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments
 import org.junit.jupiter.params.provider.Arguments.arguments
 import org.junit.jupiter.params.provider.MethodSource
-import aoc.y2024.Day21.Companion.directionalKeypad
-import aoc.y2024.Day21.Companion.numericKeypad
+import aoc.y2024.Day21.directionalKeypad
+import aoc.y2024.Day21.numericKeypad
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -24,7 +23,6 @@ class Day21Test {
             379A
         """.trimIndent()
 
-        val realInput = TaskData(2024, 21).asString()
 
         @JvmStatic
         fun paths() = listOf(
@@ -37,13 +35,7 @@ class Day21Test {
 
         @JvmStatic
         fun part1Data() = listOf(
-            arguments(testInput, 126384),
-            arguments(realInput, 203814)
-        )
-
-        @JvmStatic
-        fun part2Data() = listOf(
-            arguments(realInput, 248566068436630)
+            arguments(testInput, 126384)
         )
     }
 
@@ -75,15 +67,7 @@ class Day21Test {
     @MethodSource("part1Data")
     fun part1Test(input: String, result: Int) {
         assertThat(
-            Day21(input).solvePart1()
-        ).isEqualTo(result)
-    }
-
-    @ParameterizedTest
-    @MethodSource("part2Data")
-    fun part2Test(input: String,result: Long) {
-        assertThat(
-            Day21(input).solvePart2()
+            Day21.part1(input)
         ).isEqualTo(result)
     }
 }

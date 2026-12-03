@@ -1,8 +1,8 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day15(input: String) : AocDay<Int, Int>(input) {
+object Day15 : Puzzle<Int, Int>(2024, 15, "Warehouse Woes") {
 
     enum class Command(val c: Char, val delta: Point) {
         UP('^', Point(-1, 0)),
@@ -40,7 +40,7 @@ class Day15(input: String) : AocDay<Int, Int>(input) {
         return wrhs to cmds
     }
 
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
         val (data, commands) = transform1(input)
 
         val obstacles = data.obstacles.toList()
@@ -108,7 +108,7 @@ class Day15(input: String) : AocDay<Int, Int>(input) {
         return wrhs to cmds
     }
 
-    override fun solvePart2(): Int {
+    override fun part2(input: String): Int {
         val (data, commands) = transform2(input)
 
         val obstacles = data.obstacles.toList()
@@ -147,3 +147,5 @@ class Day15(input: String) : AocDay<Int, Int>(input) {
         return boxes.sumOf { it.left.y * 100 + it.left.x }
     }
 }
+
+fun main(args: Array<String>) = Day15.run(args)

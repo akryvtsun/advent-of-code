@@ -1,16 +1,12 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 
 typealias Board = List<String>
 
-class Day04(input: String) : AocDay<Int, Int>(input) {
+object Day04 : Puzzle<Int, Int>(2024, 4, "Ceres Search") {
 
-    companion object {
-        const val XMAS = "XMAS"
-    }
-
-    val data = input.lines()
+    const val XMAS = "XMAS"
 
     data class Step(val dy: Int, val dx: Int)
 
@@ -46,7 +42,8 @@ class Day04(input: String) : AocDay<Int, Int>(input) {
         return PATTERNS.count { it.match(this, y, x) }
     }
 
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
+        val data = input.lines()
         var sum = 0
         for (y in data.indices) {
             for (x in data.first().indices) {
@@ -72,7 +69,8 @@ class Day04(input: String) : AocDay<Int, Int>(input) {
         }
     }
 
-    override fun solvePart2(): Int {
+    override fun part2(input: String): Int {
+        val data = input.lines()
         var sum = 0
         for (y in data.indices) {
             for (x in data.first().indices) {
@@ -82,3 +80,5 @@ class Day04(input: String) : AocDay<Int, Int>(input) {
         return sum
     }
 }
+
+fun main(args: Array<String>) = Day04.run(args)

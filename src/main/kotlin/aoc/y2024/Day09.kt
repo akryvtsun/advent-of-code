@@ -1,13 +1,12 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 import java.util.Collections
 
-class Day09(input: String) : AocDay<Long, Long>(input) {
+object Day09 : Puzzle<Long, Long>(2024, 9, "Disk Fragmenter") {
 
-    companion object {
-        const val SPACE = -1
-    }
+    const val SPACE = -1
+
 
     fun makeViz(data: String): List<Int> {
         var viz = mutableListOf<Int>()
@@ -28,7 +27,7 @@ class Day09(input: String) : AocDay<Long, Long>(input) {
             acc + i * value
         }
 
-    override fun solvePart1(): Long {
+    override fun part1(input: String): Long {
         val viz = makeViz(input)
         val packRez = pack(viz)
         val checksum = calcSum(packRez)
@@ -49,7 +48,7 @@ class Day09(input: String) : AocDay<Long, Long>(input) {
         return buf
     }
 
-    override fun solvePart2(): Long {
+    override fun part2(input: String): Long {
         val viz = makeViz(input)
         val packRez = pack2(viz)
         val checksum = calcSum(packRez)
@@ -91,3 +90,5 @@ class Day09(input: String) : AocDay<Long, Long>(input) {
         return buf
     }
 }
+
+fun main(args: Array<String>) = Day09.run(args)

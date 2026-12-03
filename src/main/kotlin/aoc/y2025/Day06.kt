@@ -1,8 +1,8 @@
 package aoc.y2025
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day06(input: String) : AocDay<Long, Long>(input) {
+object Day06 : Puzzle<Long, Long>(2025, 6, "Trash Compactor") {
 
     data class Task(val op: Char, val data: List<String>) {
 
@@ -13,7 +13,7 @@ class Day06(input: String) : AocDay<Long, Long>(input) {
         }
     }
 
-    private fun solve(preprOp: (List<String>) -> List<String>): Long {
+    private fun solve(input: String, preprOp: (List<String>) -> List<String>): Long {
         val data = input.lines()
         val operators = data.last().withIndex().filter { it.value != ' ' }
         val operands = data.dropLast(1)
@@ -34,7 +34,7 @@ class Day06(input: String) : AocDay<Long, Long>(input) {
 
     private fun noOp(data: List<String>): List<String> = data
 
-    override fun solvePart1(): Long = solve(::noOp)
+    override fun part1(input: String): Long = solve(input, ::noOp)
 
     private fun transposeOp(data: List<String>): List<String> {
         val length = data.maxOf { it.length }
@@ -50,5 +50,7 @@ class Day06(input: String) : AocDay<Long, Long>(input) {
         }
     }
 
-    override fun solvePart2(): Long = solve(::transposeOp)
+    override fun part2(input: String): Long = solve(input, ::transposeOp)
 }
+
+fun main(args: Array<String>) = Day06.run(args)

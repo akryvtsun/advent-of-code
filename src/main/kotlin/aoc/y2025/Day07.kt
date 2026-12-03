@@ -1,15 +1,13 @@
 package aoc.y2025
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day07(input: String) : AocDay<Int, Long>(input) {
+object Day07 : Puzzle<Int, Long>(2025, 7, "Laboratories") {
 
-    val area = Surface(input.lines())
-
-    val startPoint = area.find('S')
-    val splitters = area.findAll('^')
-
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
+        val area = Surface(input.lines())
+        val startPoint = area.find('S')
+        val splitters = area.findAll('^')
         var count = 0
         var beams = setOf(startPoint)
         while (true) {
@@ -29,7 +27,10 @@ class Day07(input: String) : AocDay<Int, Long>(input) {
         return count
     }
 
-    override fun solvePart2(): Long {
+    override fun part2(input: String): Long {
+        val area = Surface(input.lines())
+        val startPoint = area.find('S')
+        val splitters = area.findAll('^')
         var beams = mapOf(startPoint to 1L)
         while (true) {
             val newBeams = mutableMapOf<Point, Long>()
@@ -53,3 +54,5 @@ class Day07(input: String) : AocDay<Int, Long>(input) {
         return beams.values.sum()
     }
 }
+
+fun main(args: Array<String>) = Day07.run(args)

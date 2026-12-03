@@ -1,9 +1,9 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 import java.util.PriorityQueue
 
-class Day19(input: String) : AocDay<Int, Long>(input) {
+object Day19 : Puzzle<Int, Long>(2024, 19, "Linen Layout") {
 
     fun transform(input: String): Pair<List<String>, List<String>> {
         val (patterns, designs) = input.split("\n\n")
@@ -47,7 +47,7 @@ class Day19(input: String) : AocDay<Int, Long>(input) {
         return newTails
     }
 
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
         fun isPossible(design: String, root: Node): Boolean {
             val queue = LinkedHashSet(listOf(0))
             while (true) {
@@ -64,7 +64,7 @@ class Day19(input: String) : AocDay<Int, Long>(input) {
         return designs.count { isPossible(it, root) }
     }
 
-    override fun solvePart2(): Long {
+    override fun part2(input: String): Long {
         fun variants(design: String, root: Node): Long {
             val queue = PriorityQueue<Pair<Int, Long>>(compareBy { it.first })
             queue.add(0 to 1L)
@@ -91,3 +91,5 @@ class Day19(input: String) : AocDay<Int, Long>(input) {
         return designs.sumOf { variants(it, root) }
     }
 }
+
+fun main(args: Array<String>) = Day19.run(args)

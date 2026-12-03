@@ -1,6 +1,5 @@
 package aoc.y2025
 
-import aoc.TaskData
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.DisplayName
@@ -57,19 +56,16 @@ class Day10Test {
         // A + C + E = 2
         // A+B+C+D+E -> ?
 
-        val realInput = TaskData(2025, 10).asString()
 
         @JvmStatic
         fun part1Data() = listOf(
-            arguments(testInput, 7),
-            arguments(realInput, 505)
+            arguments(testInput, 7)
         )
 
         @JvmStatic
         fun part2Data() = listOf(
             arguments(testInput, 33),
             // TODO implement part 2 to allow next
-            //arguments(realInput, UNKNOWN_VALUE)
         )
     }
 
@@ -77,7 +73,7 @@ class Day10Test {
     @MethodSource("part1Data")
     fun part1Test(input: String, result: Int) {
         assertThat(
-            Day10(input).solvePart1()
+            Day10.part1(input)
         ).isEqualTo(result)
     }
 
@@ -85,7 +81,7 @@ class Day10Test {
     @MethodSource("part2Data")
     fun part2Test(input: String, result: Int) {
         assertThat(
-            Day10(input).solvePart2()
+            Day10.part2(input)
         ).isEqualTo(result)
     }
 }

@@ -1,11 +1,12 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 
+/** The robots move in a space [width] tiles wide and [height] tiles tall (the example uses 11x7). */
 class Day14(
-    input: String,
-    val height: Int, val width: Int
-) : AocDay<Int, Int>(input) {
+    val width: Int = 101,
+    val height: Int = 103,
+) : Puzzle<Int, Int>(2024, 14, "Restroom Redoubt") {
 
     data class Robot(val coord: Point, val delta: Point)
 
@@ -27,7 +28,7 @@ class Day14(
         return if (newValue < 0) border + newValue else newValue
     }
 
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
         val data = transform(input)
         return solve1(height, width, data)
     }
@@ -76,7 +77,7 @@ class Day14(
             .fold(1) { acc, num -> acc * num }
     }
 
-    override fun solvePart2(): Int {
+    override fun part2(input: String): Int {
         val data = transform(input)
         return solve2(height, width, data)
     }
@@ -119,3 +120,5 @@ class Day14(
         return treeState.first
     }
 }
+
+fun main(args: Array<String>) = Day14().run(args)

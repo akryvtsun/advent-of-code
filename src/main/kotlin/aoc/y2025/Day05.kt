@@ -1,19 +1,19 @@
 package aoc.y2025
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day05(input: String) : AocDay<Int, Long>(input) {
+object Day05 : Puzzle<Int, Long>(2025, 5, "Cafeteria") {
 
-    val ranges = input.substringBefore("\n\n").lines().map {
+    private fun ranges(input: String) = input.substringBefore("\n\n").lines().map {
         val range = it.trim().split("-")
         range[0].toLong()..range[1].toLong()
     }
 
-    val ids = input.substringAfter("\n\n").lines().map(String::toLong)
+    private fun ids(input: String) = input.substringAfter("\n\n").lines().map(String::toLong)
 
-    override fun solvePart1(): Int = ids.count { id -> ranges.any { id in it } }
+    override fun part1(input: String): Int = ids(input).count { id -> ranges(input).any { id in it } }
 
-    override fun solvePart2(): Long {
+    override fun part2(input: String): Long {
         fun List<LongRange>.compact() = sequence {
             if (isEmpty()) return@sequence
 
@@ -31,8 +31,10 @@ class Day05(input: String) : AocDay<Int, Long>(input) {
 
         fun LongRange.length(): Long = last - first + 1
 
-        return ranges.sortedBy { it.first }
+        return ranges(input).sortedBy { it.first }
             .compact()
             .sumOf { it.length() }
     }
 }
+
+fun main(args: Array<String>) = Day05.run(args)

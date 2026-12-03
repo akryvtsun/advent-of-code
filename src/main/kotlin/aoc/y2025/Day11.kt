@@ -1,15 +1,16 @@
 package aoc.y2025
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day11(input: String) : AocDay<Int, Long>(input) {
+object Day11 : Puzzle<Int, Long>(2025, 11, "Reactor") {
 
-    val graph = input.lines()
+    private fun graph(input: String) = input.lines()
         .associate { line ->
             line.split(": ").let { it[0] to it[1].split(" ") }
         }
 
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
+        val graph = graph(input)
         var count = 0
 
         val init = "you"
@@ -28,14 +29,14 @@ class Day11(input: String) : AocDay<Int, Long>(input) {
         return count
     }
 
-    companion object Part2 {
-        const val START = "svr"
-        const val POINT1 = "dac"
-        const val POINT2 = "fft"
-        const val END = "out"
-    }
+    // part 2 path points
+    const val START = "svr"
+    const val POINT1 = "dac"
+    const val POINT2 = "fft"
+    const val END = "out"
 
-    override fun solvePart2(): Long {
+    override fun part2(input: String): Long {
+        val graph = graph(input)
 
         data class Path(val start: String, val notPass: Set<String>, val end: String)
 
@@ -65,3 +66,5 @@ class Day11(input: String) : AocDay<Int, Long>(input) {
         return part1 + part2
     }
 }
+
+fun main(args: Array<String>) = Day11.run(args)

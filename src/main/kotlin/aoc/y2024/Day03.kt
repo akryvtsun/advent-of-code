@@ -1,10 +1,10 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day03(input: String) : AocDay<Int, Int>(input) {
+object Day03 : Puzzle<Int, Int>(2024, 3, "Mull It Over") {
 
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
         val pattern = """mul\((\d{1,3}),(\d{1,3})\)""".toRegex()
 
         var sum = 0
@@ -18,7 +18,7 @@ class Day03(input: String) : AocDay<Int, Int>(input) {
         return sum
     }
 
-    override fun solvePart2(): Int {
+    override fun part2(input: String): Int {
         var sum = 0
         var doFlag = true
         var begin = 0
@@ -63,3 +63,5 @@ class Day03(input: String) : AocDay<Int, Int>(input) {
         return sum
     }
 }
+
+fun main(args: Array<String>) = Day03.run(args)

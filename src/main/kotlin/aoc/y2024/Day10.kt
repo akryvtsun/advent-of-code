@@ -1,38 +1,36 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day10(input: String) : AocDay<Int, Int>(input) {
+object Day10 : Puzzle<Int, Int>(2024, 10, "Hoof It") {
 
-    companion object {
-        const val BLOCK = -1
+    const val BLOCK = -1
 
-        fun transform(input: String): IslandMap {
-            val lines = input.lines()
-            val rows = lines.map { line ->
-                line.map { if (it == '.') BLOCK else it.digitToInt() }
+    fun transform(input: String): IslandMap {
+        val lines = input.lines()
+        val rows = lines.map { line ->
+            line.map { if (it == '.') BLOCK else it.digitToInt() }
+        }
+        return IslandMap(rows)
+    }
+
+    fun IslandMap.getScore(p: Point): Int {
+        val riched = mutableSetOf<Point>()
+
+        fun getScoreImpl(p: Point) {
+            if (isEnd(p)) {
+                riched.add(p)
+            } else {
+                val newPs = Direction.entries
+                    .map { p + it }
+                    .filter { isInMap(it) }
+                    .filter { isRouteStep(p, it) }
+                newPs.forEach { getScoreImpl(it) }
             }
-            return IslandMap(rows)
         }
 
-        fun IslandMap.getScore(p: Point): Int {
-            val riched = mutableSetOf<Point>()
-
-            fun getScoreImpl(p: Point) {
-                if (isEnd(p)) {
-                    riched.add(p)
-                } else {
-                    val newPs = Direction.entries
-                        .map { p + it }
-                        .filter { isInMap(it) }
-                        .filter { isRouteStep(p, it) }
-                    newPs.forEach { getScoreImpl(it) }
-                }
-            }
-
-            getScoreImpl(p)
-            return riched.size
-        }
+        getScoreImpl(p)
+        return riched.size
     }
 
     data class IslandMap(private val map: List<List<Int>>) {
@@ -64,9 +62,8 @@ class Day10(input: String) : AocDay<Int, Int>(input) {
         RIGHT(0, 1)
     }
 
-    val map = transform(input)
-
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
+        val map = transform(input)
         return sequence {
             for (y in 0 until map.height()) {
                 for (x in 0 until map.width()) {
@@ -78,7 +75,8 @@ class Day10(input: String) : AocDay<Int, Int>(input) {
             .sumOf { map.getScore(it) }
     }
 
-    override fun solvePart2(): Int {
+    override fun part2(input: String): Int {
+        val map = transform(input)
         return sequence {
             for (y in 0 until map.height()) {
                 for (x in 0 until map.width()) {
@@ -110,3 +108,5 @@ class Day10(input: String) : AocDay<Int, Int>(input) {
         return routs.size
     }
 }
+
+fun main(args: Array<String>) = Day10.run(args)

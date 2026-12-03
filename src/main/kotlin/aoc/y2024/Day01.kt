@@ -1,9 +1,9 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 import kotlin.math.abs
 
-class Day01(input: String): AocDay<Long, Long>(input) {
+object Day01 : Puzzle<Long, Long>(2024, 1, "Historian Hysteria") {
 
     private fun transform(input: String): Pair<List<Long>, List<Long>> {
         val left = mutableListOf<Long>()
@@ -16,7 +16,7 @@ class Day01(input: String): AocDay<Long, Long>(input) {
         return left to right
     }
 
-    override fun solvePart1(): Long {
+    override fun part1(input: String): Long {
         val (list1, list2) = transform(input)
         val sorted1 = list1.sorted()
         val sorted2 = list2.sorted()
@@ -24,10 +24,12 @@ class Day01(input: String): AocDay<Long, Long>(input) {
         return pairs.map { abs(it.second - it.first) }.sum()
     }
 
-    override fun solvePart2(): Long {
+    override fun part2(input: String): Long {
         val (list1, list2) = transform(input)
         return list1
             .map { target -> target * list2.count { it == target } }
             .sum()
     }
 }
+
+fun main(args: Array<String>) = Day01.run(args)

@@ -1,6 +1,6 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 import java.util.BitSet
 
 typealias State = MutableMap<String, Boolean>
@@ -15,7 +15,7 @@ data class Gate(var in1: String, val in2: String, val out: String, val op: (Bool
     }
 }
 
-class Day24(input: String) : AocDay<Long, String>(input) {
+object Day24 : Puzzle<Long, String>(2024, 24, "Crossed Wires") {
 
     val SKELETON = """(\w+) (AND|OR|XOR) (\w+) -> (\w+)""".toRegex()
 
@@ -46,7 +46,7 @@ class Day24(input: String) : AocDay<Long, String>(input) {
         return getInit(blocks[0]).toMutableMap() to getSchema1(blocks[1])
     }
 
-    override fun solvePart1(): Long {
+    override fun part1(input: String): Long {
         val (init, gates) = transform1(input)
         // reorder gates
         val gatesStrMap = buildMap {
@@ -110,7 +110,7 @@ class Day24(input: String) : AocDay<Long, String>(input) {
         dkp XOR vsb -> hqh
      */
 
-    override fun solvePart2(): String {
+    override fun part2(input: String): String {
         val gates = transform2(input)
 
         val links = mutableSetOf<String>()
@@ -185,3 +185,5 @@ class TopologicalSort(private val graph: Map<String, List<String>>) {
         topologicalOrder.add(node)
     }
 }
+
+fun main(args: Array<String>) = Day24.run(args)

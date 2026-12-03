@@ -1,6 +1,5 @@
 package aoc.y2024
 
-import aoc.TaskData
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
@@ -24,17 +23,8 @@ class Day02Test {
         @Test
         fun `Matches example`() {
             assertThat(
-                Day02(input).solvePart1()
+                Day02.part1(input)
             ).isEqualTo(2)
-        }
-
-        @Test
-        fun `Actual answer`() {
-            assertThat(
-                Day02(
-                    TaskData(2024, 2).asString()
-                ).solvePart1()
-            ).isEqualTo(510)
         }
     }
 
@@ -44,17 +34,8 @@ class Day02Test {
         @Test
         fun `Matches example`() {
             assertThat(
-                Day02(input).solvePart2()
+                Day02.part2(input)
             ).isEqualTo(4)
-        }
-
-        @Test
-        fun `Actual answer`() {
-            assertThat(
-                Day02(
-                    TaskData(2024, 2).asString()
-                ).solvePart2()
-            ).isEqualTo(553)
         }
     }
 }

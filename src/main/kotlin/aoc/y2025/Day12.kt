@@ -1,13 +1,11 @@
 package aoc.y2025
 
-class Day12(input: String) {
+import aoc.Puzzle
+
+object Day12 : Puzzle<Int, Unit>(2025, 12, "Christmas Tree Farm") {
 
     data class Figure(val pattern: List<String>)
     data class Area(val wide: Int, val height: Int, val set: List<Int>)
-
-    private val data = input.split("\n\n")
-    val figures = getFigures(data.dropLast(1))
-    val areas = getAreas(data.last())
 
     fun getFigures(data: List<String>) =
         data.map {
@@ -22,17 +20,24 @@ class Day12(input: String) {
         }
 
 
-    fun Area.canBeFilled(): Boolean =
+    fun Area.canBeFilled(figures: List<Figure>): Boolean =
         this.wide * this.height >= this.set.mapIndexed { idx, count ->
             count * figures[idx].pattern.sumOf { it.count { it == '#' } }
         }.sum()
 
-    fun solvePart1(): Int {
+    override fun part1(input: String): Int {
+        val data = input.split("\n\n")
+        val figures = getFigures(data.dropLast(1))
+        val areas = getAreas(data.last())
         return areas.count {
             println("area: $it")
-            val result = it.canBeFilled()
+            val result = it.canBeFilled(figures)
             println("... can be filled = $result")
             result
         }
     }
+
+    override fun part2(input: String) = Unit
 }
+
+fun main(args: Array<String>) = Day12.run(args)

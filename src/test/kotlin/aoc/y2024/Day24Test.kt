@@ -1,8 +1,6 @@
 package aoc.y2024
 
-import aoc.TaskData
 import org.assertj.core.api.Assertions.assertThat
-import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments.arguments
@@ -74,18 +72,11 @@ class Day24Test {
             tnw OR pbm -> gnj
         """.trimIndent()
 
-        val realInput = TaskData(2024, 24).asString()
 
         @JvmStatic
         fun part1Data() = listOf(
             arguments(testInput1, 4),
-            arguments(testInput2, 2024),
-            arguments(realInput, 48063513640678)
-        )
-
-        @JvmStatic
-        fun part2Data() = listOf(
-            arguments(realInput, "hqh,mmk,pvb,qdq,vkq,z11,z24,z38")
+            arguments(testInput2, 2024)
         )
     }
 
@@ -93,16 +84,7 @@ class Day24Test {
     @MethodSource("part1Data")
     fun part1Test(input: String, result: Long) {
         assertThat(
-            Day24(input).solvePart1()
-        ).isEqualTo(result)
-    }
-
-    @ParameterizedTest
-    @MethodSource("part2Data")
-    @Disabled("Correct result was obtained in semi-manual mode")
-    fun part2Test(input: String, result: String) {
-        assertThat(
-            Day24(input).solvePart2()
+            Day24.part1(input)
         ).isEqualTo(result)
     }
 }

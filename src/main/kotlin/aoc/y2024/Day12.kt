@@ -1,8 +1,8 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day12(input: String) : AocDay<Long, Long>(input) {
+object Day12 : Puzzle<Long, Long>(2024, 12, "Garden Groups") {
 
     enum class Direction(val delta: Point) {
         UP(Point(-1, 0)),
@@ -58,12 +58,12 @@ class Day12(input: String) : AocDay<Long, Long>(input) {
             .toLong()
     }
 
-    override fun solvePart1(): Long {
+    override fun part1(input: String): Long {
         val map = transform(input)
         return findRegions(map).sumOf { it.area() * perimeter(it) }
     }
 
-    override fun solvePart2(): Long {
+    override fun part2(input: String): Long {
         val map = transform(input)
         return findRegions(map).sumOf { it.area() * perimeter2(it) }
     }
@@ -131,3 +131,5 @@ class Day12(input: String) : AocDay<Long, Long>(input) {
         return result
     }
 }
+
+fun main(args: Array<String>) = Day12.run(args)

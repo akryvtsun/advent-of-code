@@ -1,8 +1,8 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day05(input: String) : AocDay<Int, Int>(input) {
+object Day05 : Puzzle<Int, Int>(2024, 5, "Print Queue") {
 
     fun transform(input: String): Pair<List<Pair<Int, Int>>, List<List<Int>>> {
         val rules = mutableListOf<Pair<Int, Int>>()
@@ -44,14 +44,14 @@ class Day05(input: String) : AocDay<Int, Int>(input) {
 
     fun findMiddle(update: List<Int>): Int = update[update.size/2]
 
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
         val (rules, updates) = transform(input)
         return updates
             .filter { isCorrect(rules, it) }
             .sumOf { findMiddle(it) }
     }
 
-    override fun solvePart2(): Int {
+    override fun part2(input: String): Int {
         val (rules, updates) = transform(input)
 
         fun makeChange(rules: List<Pair<Int, Int>>, mutable: MutableList<Int>): Boolean {
@@ -83,3 +83,5 @@ class Day05(input: String) : AocDay<Int, Int>(input) {
             .sumOf { findMiddle(it) }
     }
 }
+
+fun main(args: Array<String>) = Day05.run(args)

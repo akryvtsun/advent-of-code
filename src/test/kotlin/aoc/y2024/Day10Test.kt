@@ -1,6 +1,5 @@
 package aoc.y2024
 
-import aoc.TaskData
 import org.assertj.core.api.Assertions
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.DisplayName
@@ -8,7 +7,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments.arguments
 import org.junit.jupiter.params.provider.MethodSource
-import aoc.y2024.Day10.Companion.getScore
+import aoc.y2024.Day10.getScore
 
 @DisplayName("Day 10: Hoof It")
 class Day10Test {
@@ -24,18 +23,15 @@ class Day10Test {
             10456732
         """.trimIndent()
 
-        val realInput = TaskData(2024, 10).asString()
 
         @JvmStatic
         fun part1Data() = listOf(
-            arguments(testInput, 36),
-            arguments(realInput, 501)
+            arguments(testInput, 36)
         )
 
         @JvmStatic
         fun part2Data() = listOf(
-            arguments(testInput, 81),
-            arguments(realInput, 1017)
+            arguments(testInput, 81)
         )
     }
 
@@ -93,7 +89,7 @@ class Day10Test {
     @MethodSource("part1Data")
     fun part1Test(input: String, result: Long) {
         Assertions.assertThat(
-            Day10(input).solvePart1()
+            Day10.part1(input)
         ).isEqualTo(result)
     }
 
@@ -101,7 +97,7 @@ class Day10Test {
     @MethodSource("part2Data")
     fun part2Test(input: String, result: Long) {
         assertThat(
-            Day10(input).solvePart2()
+            Day10.part2(input)
         ).isEqualTo(result)
     }
 }

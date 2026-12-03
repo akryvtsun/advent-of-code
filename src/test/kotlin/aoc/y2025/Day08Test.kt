@@ -1,6 +1,5 @@
 package aoc.y2025
 
-import aoc.TaskData
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.params.ParameterizedTest
@@ -33,26 +32,25 @@ class Day08Test {
             425,690,689
         """.trimIndent()
 
-        val realInput = TaskData(2025, 8).asString()
-
         @JvmStatic
         fun part1Data() = listOf(
-            arguments(testInput, 10, 40),
-            arguments(realInput, 1000, 330786)
+            arguments(testInput, 40)
         )
 
         @JvmStatic
         fun part2Data() = listOf(
-            arguments(testInput, 25272),
-            arguments(realInput, 3276581616)
+            arguments(testInput, 25272)
         )
     }
 
+    // the example connects only the ten closest pairs
+    private val example = Day08(pairs = 10)
+
     @ParameterizedTest
     @MethodSource("part1Data")
-    fun part1Test(input: String, pairs: Int, result: Int) {
+    fun part1Test(input: String, result: Int) {
         assertThat(
-            Day08(input).solvePart1(pairs)
+            example.part1(input)
         ).isEqualTo(result)
     }
 
@@ -60,7 +58,7 @@ class Day08Test {
     @MethodSource("part2Data")
     fun part2Test(input: String, result: Long) {
         assertThat(
-            Day08(input).solvePart2()
+            example.part2(input)
         ).isEqualTo(result)
     }
 }

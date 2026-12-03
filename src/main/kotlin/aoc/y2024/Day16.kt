@@ -1,9 +1,9 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 import java.util.PriorityQueue
 
-class Day16(input: String) : AocDay<Int, Int>(input) {
+object Day16 : Puzzle<Int, Int>(2024, 16, "Reindeer Maze") {
 
     enum class Direction(val delta: Point) {
         UP(Point(-1, 0)),
@@ -33,9 +33,8 @@ class Day16(input: String) : AocDay<Int, Int>(input) {
         return Labyrinth(start!!, end!!, obstacles)
     }
 
-    val config = transform(input)
-
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
+        val config = transform(input)
         val initPos = Step(config.start, Direction.RIGHT)
         val unvisited = PriorityQueue<Pair<Step, Int>>(compareBy { it.second })
         unvisited.add(initPos to 0)
@@ -68,7 +67,8 @@ class Day16(input: String) : AocDay<Int, Int>(input) {
         return -1
     }
 
-    override fun solvePart2(): Int {
+    override fun part2(input: String): Int {
+        val config = transform(input)
         val initPos = Step(config.start, Direction.RIGHT)
         val unvisited = PriorityQueue<Pair<List<Step>, Int>>(compareBy { it.second })
         unvisited.add(listOf(initPos) to 0)
@@ -111,3 +111,5 @@ class Day16(input: String) : AocDay<Int, Int>(input) {
         return res.size
     }
 }
+
+fun main(args: Array<String>) = Day16.run(args)

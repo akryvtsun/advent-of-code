@@ -1,16 +1,16 @@
 package aoc.y2025
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day03(input: String) : AocDay<Int, Long>(input) {
+object Day03 : Puzzle<Int, Long>(2025, 3, "Lobby") {
 
-    private val banks = input.lines()
+    private fun banks(input: String) = input.lines()
 
-    override fun solvePart1() = banks.sumOf {
+    override fun part1(input: String) = banks(input).sumOf {
         findMaxJoltage(it, 2).toInt()
     }
 
-    override fun solvePart2() = banks.sumOf {
+    override fun part2(input: String) = banks(input).sumOf {
         findMaxJoltage(it, 12).toLong()
     }
 
@@ -24,3 +24,4 @@ class Day03(input: String) : AocDay<Int, Long>(input) {
         }
 }
 
+fun main(args: Array<String>) = Day03.run(args)

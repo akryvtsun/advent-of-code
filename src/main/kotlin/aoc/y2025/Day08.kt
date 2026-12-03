@@ -1,9 +1,13 @@
 package aoc.y2025
 
+import aoc.Puzzle
 import kotlin.math.pow
 import kotlin.math.sqrt
 
-class Day08(input: String) {
+/** Part 1 connects the [pairs] closest pairs of junction boxes (the example uses 10). */
+class Day08(
+    val pairs: Int = 1000,
+) : Puzzle<Int, Long>(2025, 8, "Playground") {
 
     data class Point3d(val x: Int, val y: Int, val z: Int) {
         // not Manhattan distance!
@@ -15,17 +19,17 @@ class Day08(input: String) {
             )
     }
 
-    val boxes = input.lines()
+    private fun boxes(input: String) = input.lines()
         .map {
             val (x, y, z) = it.split(",").map(String::toInt)
             Point3d(x, y, z)
         }
 
     // generate boxes pairs sorted by distance
-    val distances = boxes.pairs()
+    private fun distances(boxes: List<Point3d>) = boxes.pairs()
             .sortedBy { (b1, b2) -> b1.distanceTo(b2) }
 
-    private fun mergeCircuits(distances: Sequence<Pair<Point3d, Point3d>>): Pair<List<Set<Point3d>>, Pair<Point3d, Point3d>?> {
+    private fun mergeCircuits(boxes: List<Point3d>, distances: Sequence<Pair<Point3d, Point3d>>): Pair<List<Set<Point3d>>, Pair<Point3d, Point3d>?> {
         val circuits = boxes.map { setOf(it) }.toMutableList()
         var lastPair: Pair<Point3d, Point3d>? = null
         for (pair in distances) {
@@ -51,17 +55,21 @@ class Day08(input: String) {
         return circuits to lastPair
     }
 
-    fun solvePart1(pairsLimit: Int): Int {
-        val limited = distances.take(pairsLimit)
+    override fun part1(input: String): Int {
+        val boxes = boxes(input)
+        val limited = distances(boxes).take(pairs)
 
-        val (circuits, _) = mergeCircuits(limited)
+        val (circuits, _) = mergeCircuits(boxes, limited)
 
         val max3circuits = circuits.sortedByDescending { it.size }.take(3)
         return max3circuits.fold(1) { acc, i -> acc * i.size }
     }
 
-    fun solvePart2(): Long {
-        val (_, lastPair) = mergeCircuits(distances)
+    override fun part2(input: String): Long {
+        val boxes = boxes(input)
+        val (_, lastPair) = mergeCircuits(boxes, distances(boxes))
         return lastPair!!.first.x.toLong() * lastPair.second.x.toLong()
     }
 }
+
+fun main(args: Array<String>) = Day08().run(args)

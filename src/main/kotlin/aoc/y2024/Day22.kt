@@ -1,21 +1,19 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day22(input: String) : AocDay<Long, Long>(input) {
+object Day22 : Puzzle<Long, Long>(2024, 22, "Monkey Market") {
 
-    companion object {
-        fun nextSecret(num: Long): Long {
-            var secret = doIt(num) { it shl 6 }
-            secret = doIt(secret) { it shr 5 }
-            return doIt(secret) { it shl 11 }
-        }
-
-        private inline fun doIt(num: Long, op: (Long) -> Long): Long =
-            prune(op(num) xor num)
-
-        private inline fun prune(num: Long) = num and 0xFFFFFF
+    fun nextSecret(num: Long): Long {
+        var secret = doIt(num) { it shl 6 }
+        secret = doIt(secret) { it shr 5 }
+        return doIt(secret) { it shl 11 }
     }
+
+    private inline fun doIt(num: Long, op: (Long) -> Long): Long =
+        prune(op(num) xor num)
+
+    private inline fun prune(num: Long) = num and 0xFFFFFF
 
     fun transform(input: String): List<Long> {
         return input.lines().map(String::toLong)
@@ -29,9 +27,8 @@ class Day22(input: String) : AocDay<Long, Long>(input) {
         return secret
     }
 
-    val buyers = transform(input)
-
-    override fun solvePart1(): Long {
+    override fun part1(input: String): Long {
+        val buyers = transform(input)
         return buyers.sumOf { nextSecret2000(it) }
     }
 
@@ -62,7 +59,8 @@ class Day22(input: String) : AocDay<Long, Long>(input) {
         return model.sumOf { it[seq] ?: 0 }
     }
 
-    override fun solvePart2(): Long {
+    override fun part2(input: String): Long {
+        val buyers = transform(input)
         val model = buyers.map { createBuyerModel(it) }
         val allSeqs = model
             .flatMap { it.keys }
@@ -71,3 +69,5 @@ class Day22(input: String) : AocDay<Long, Long>(input) {
             .maxOf { seq -> seqBananasValue(model, seq) }
     }
 }
+
+fun main(args: Array<String>) = Day22.run(args)

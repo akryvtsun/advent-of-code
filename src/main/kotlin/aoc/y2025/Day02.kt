@@ -1,10 +1,10 @@
 package aoc.y2025
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day02(input: String) : AocDay<Long, Long>(input) {
+object Day02 : Puzzle<Long, Long>(2025, 2, "Gift Shop") {
 
-    override fun solvePart1(): Long {
+    override fun part1(input: String): Long {
         fun isInvalid(n: Long): Boolean {
             val s = n.toString()
             if (s.length % 2 == 0) {
@@ -23,7 +23,7 @@ class Day02(input: String) : AocDay<Long, Long>(input) {
             }
     }
 
-    override fun solvePart2(): Long {
+    override fun part2(input: String): Long {
         fun isInvalid(n: Long): Boolean {
             val s = n.toString()
             for (i in 2..(s.length)) {
@@ -43,3 +43,4 @@ class Day02(input: String) : AocDay<Long, Long>(input) {
     }
 }
 
+fun main(args: Array<String>) = Day02.run(args)

@@ -1,6 +1,6 @@
 package aoc.y2025
 
-import aoc.AocDay
+import aoc.Puzzle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -8,7 +8,7 @@ import kotlinx.coroutines.runBlocking
 import java.util.BitSet
 import kotlin.time.measureTimedValue
 
-class Day10(input: String) : AocDay<Int, Int>(input) {
+object Day10 : Puzzle<Int, Int>(2025, 10, "Factory") {
 
     data class Machine(val lights: BitSet, val buttons: List<BitSet>, val joltage: List<Int>)
 
@@ -33,7 +33,7 @@ class Day10(input: String) : AocDay<Int, Int>(input) {
             .split(',')
             .map(String::toInt)
 
-    val factory = input.lines()
+    private fun factory(input: String) = input.lines()
         .map { line ->
             val parts = line.split(" ")
             Machine(
@@ -65,11 +65,11 @@ class Day10(input: String) : AocDay<Int, Int>(input) {
         }
     }
 
-    override fun solvePart1(): Int =
-        factory.sumOf { findMinPresses(it) }
+    override fun part1(input: String): Int =
+        factory(input).sumOf { findMinPresses(it) }
 
-    override fun solvePart2(): Int = runBlocking(Dispatchers.IO) {
-        factory.mapIndexed { index, machine ->
+    override fun part2(input: String): Int = runBlocking(Dispatchers.IO) {
+        factory(input).mapIndexed { index, machine ->
             async {
                 println("Computing $index")
                 val (value, duration) = measureTimedValue { findMinPresses2(machine) }
@@ -109,3 +109,5 @@ class Day10(input: String) : AocDay<Int, Int>(input) {
         }
     }
 }
+
+fun main(args: Array<String>) = Day10.run(args)

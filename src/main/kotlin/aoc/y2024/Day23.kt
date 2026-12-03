@@ -1,11 +1,9 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 import java.util.BitSet
 
-class Day23(input: String) : AocDay<Int, String>(input) {
-
-    val links = transform(input)
+object Day23 : Puzzle<Int, String>(2024, 23, "LAN Party") {
 
     fun transform(input: String): List<Pair<String, String>> {
         return input.lines()
@@ -20,7 +18,8 @@ class Day23(input: String) : AocDay<Int, String>(input) {
         computeIfAbsent(p.second) { mutableSetOf() }.add(p.first)
     }
 
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
+        val links = transform(input)
         // build model
         val model = mutableMapOf<String, MutableSet<String>>()
         links.forEach { model.addPair(it) }
@@ -40,7 +39,8 @@ class Day23(input: String) : AocDay<Int, String>(input) {
             .count { triple -> triple.any { it.startsWith('t') } }
     }
 
-    override fun solvePart2(): String {
+    override fun part2(input: String): String {
+        val links = transform(input)
         // build model
         val model = mutableMapOf<String, MutableSet<String>>()
         links.forEach { model.addPair(it) }
@@ -79,3 +79,5 @@ class Day23(input: String) : AocDay<Int, String>(input) {
     }
 
 }
+
+fun main(args: Array<String>) = Day23.run(args)

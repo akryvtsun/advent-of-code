@@ -1,8 +1,8 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day13(input: String) : AocDay<Int, Long>(input) {
+object Day13 : Puzzle<Int, Long>(2024, 13, "Claw Contraption") {
 
     data class Point(val y: Long, val x: Long)
 
@@ -39,13 +39,15 @@ class Day13(input: String) : AocDay<Int, Long>(input) {
         }
     }
 
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
         val data = transform(input)
         return solve(data).toInt()
     }
 
-    override fun solvePart2(): Long {
+    override fun part2(input: String): Long {
         val data = transform(input, 10000000000000)
         return solve(data)
     }
 }
+
+fun main(args: Array<String>) = Day13.run(args)

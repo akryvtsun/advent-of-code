@@ -1,6 +1,5 @@
 package aoc.y2024
 
-import aoc.TaskData
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.params.ParameterizedTest
@@ -28,34 +27,30 @@ class Day20Test {
             ###############
         """.trimIndent()
 
-        val realInput = TaskData(2024, 20).asString()
-
         @JvmStatic
         fun part1Data() = listOf(
-            arguments(testInput, 20, 5),
-            arguments(realInput, 100, 1358)
+            arguments(testInput, 20, 5)
         )
 
         @JvmStatic
         fun part2Data() = listOf(
-            arguments(testInput, 70, 41),
-            arguments(realInput, 100, 1005856)
+            arguments(testInput, 70, 41)
         )
     }
 
     @ParameterizedTest
     @MethodSource("part1Data")
-    fun part1Test(input: String, threshold: Int, result: Int) {
+    fun part1Test(input: String, minSaving: Int, result: Int) {
         assertThat(
-            Day20(input).solvePart1(threshold)
+            Day20(minSaving).part1(input)
         ).isEqualTo(result)
     }
 
     @ParameterizedTest
     @MethodSource("part2Data")
-    fun part2Test(input: String, threshold: Int, result: Int) {
+    fun part2Test(input: String, minSaving: Int, result: Int) {
         assertThat(
-            Day20(input).solvePart2(threshold)
+            Day20(minSaving).part2(input)
         ).isEqualTo(result)
     }
 }

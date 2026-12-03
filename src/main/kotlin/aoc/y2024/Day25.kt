@@ -1,9 +1,11 @@
 package aoc.y2024
 
+import aoc.Puzzle
+
 typealias Lock = List<Int>
 typealias Key = List<Int>
 
-class Day25(private val input: String) {
+object Day25 : Puzzle<Int, Unit>(2024, 25, "Code Chronicle") {
 
     private fun getSignature(block: String): List<Int> {
         val signature = mutableListOf<Int>()
@@ -32,8 +34,12 @@ class Day25(private val input: String) {
         return (key zip lock).all { (keyPin, lockPin) -> keyPin + lockPin <= 5 }
     }
 
-    fun solvePart1(): Int {
+    override fun part1(input: String): Int {
         val (locks, keys) = transform(input)
         return locks.sumOf { l -> keys.count { k -> match(k, l) } }
     }
+
+    override fun part2(input: String) = Unit
 }
+
+fun main(args: Array<String>) = Day25.run(args)

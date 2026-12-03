@@ -1,8 +1,8 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day08(input: String) : AocDay<Int, Int>(input) {
+object Day08 : Puzzle<Int, Int>(2024, 8, "Resonant Collinearity") {
 
     data class Position(val y: Int, val x: Int) {
         operator fun plus(pos: Position) = Position(y + pos.y, x + pos.x)
@@ -29,17 +29,16 @@ class Day08(input: String) : AocDay<Int, Int>(input) {
         return Data(height, width, antennas)
     }
 
-    val data = transform(input)
+    private operator fun Data.contains(pos: Position) =
+        pos.y in 0 until height &&
+                pos.x in 0 until width
 
-    fun isInMap(pos: Position) =
-        pos.y in 0 until data.height &&
-                pos.x in 0 until data.width
-
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
+        val data = transform(input)
         return data.antennas.groupBy { it.type }
             .map { it.value }
             .flatMap { findAntinodes(it) }
-            .filter { isInMap(it) }
+            .filter { it in data }
             .distinct()
             .count()
     }
@@ -67,7 +66,8 @@ class Day08(input: String) : AocDay<Int, Int>(input) {
         return b - delta
     }
 
-    override fun solvePart2(): Int {
+    override fun part2(input: String): Int {
+        val data = transform(input)
 
         fun genPoints1(a: Position, b: Position): List<Position> {
             val positions = mutableListOf<Position>()
@@ -76,7 +76,7 @@ class Day08(input: String) : AocDay<Int, Int>(input) {
             do {
                 positions.add(curPos)
                 curPos += delta
-            } while (isInMap(curPos))
+            } while (curPos in data)
             return positions
         }
 
@@ -87,7 +87,7 @@ class Day08(input: String) : AocDay<Int, Int>(input) {
             do {
                 positions.add(curPos)
                 curPos -= delta
-            } while (isInMap(curPos))
+            } while (curPos in data)
             return positions
         }
 
@@ -111,3 +111,5 @@ class Day08(input: String) : AocDay<Int, Int>(input) {
             .count()
     }
 }
+
+fun main(args: Array<String>) = Day08.run(args)

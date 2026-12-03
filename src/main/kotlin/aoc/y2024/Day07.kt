@@ -1,10 +1,10 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 
 typealias LongOp = (Long, Long) -> Long
 
-class Day07(input: String) : AocDay<Long, Long>(input) {
+object Day07 : Puzzle<Long, Long>(2024, 7, "Bridge Repair") {
 
     data class Equation(val test: Long, val nums: List<Long>)
 
@@ -17,15 +17,14 @@ class Day07(input: String) : AocDay<Long, Long>(input) {
             }
     }
 
-    val data = transform(input)
 
-    override fun solvePart1() = solve(listOf(Long::plus, Long::times))
+    override fun part1(input: String) = solve(input, listOf(Long::plus, Long::times))
 
     fun concat(arg1: Long, arg2: Long) = "$arg1$arg2".toLong()
 
-    override fun solvePart2() = solve(listOf(Long::plus, Long::times, ::concat))
+    override fun part2(input: String) = solve(input, listOf(Long::plus, Long::times, ::concat))
 
-    fun solve(ops: List<LongOp>) = data
+    fun solve(input: String, ops: List<LongOp>) = transform(input)
         .filter { isTrue(it, ops) }
         .sumOf { it.test }
 
@@ -50,3 +49,5 @@ class Day07(input: String) : AocDay<Long, Long>(input) {
         }
     }
 }
+
+fun main(args: Array<String>) = Day07.run(args)

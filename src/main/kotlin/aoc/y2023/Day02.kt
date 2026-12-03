@@ -1,8 +1,8 @@
 package aoc.y2023
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day02(input: String): AocDay<Int, Int>(input) {
+object Day02 : Puzzle<Int, Int>(2023, 2, "Cube Conundrum") {
 
     private val limits = mapOf(
         "red" to 12,
@@ -10,10 +10,10 @@ class Day02(input: String): AocDay<Int, Int>(input) {
         "blue" to 14,
     )
 
-    val data = input.lines()
+    private fun data(input: String) = input.lines()
 
-    override fun solvePart1(): Int =
-        data.sumOf { line ->
+    override fun part1(input: String): Int =
+        data(input).sumOf { line ->
             val (gameId, turns) = line.parseGame()
 
             val possible = turns.all { turn ->
@@ -26,8 +26,8 @@ class Day02(input: String): AocDay<Int, Int>(input) {
             if (possible) gameId else 0
         }
 
-    override fun solvePart2(): Int =
-        data.sumOf { line ->
+    override fun part2(input: String): Int =
+        data(input).sumOf { line ->
             val (_, turns) = line.parseGame()
 
             // find max count per color across all turns
@@ -70,3 +70,5 @@ class Day02(input: String): AocDay<Int, Int>(input) {
         return id to turns
     }
 }
+
+fun main(args: Array<String>) = Day02.run(args)

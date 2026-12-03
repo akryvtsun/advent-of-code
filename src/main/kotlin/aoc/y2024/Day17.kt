@@ -1,8 +1,8 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day17(input: String) : AocDay<String, Long>(input) {
+object Day17 : Puzzle<String, Long>(2024, 17, "Chronospatial Computer") {
 
     data class Computer(val A: Int, val B: Int, val C: Int, val program: List<Int>)
 
@@ -18,9 +18,8 @@ class Day17(input: String) : AocDay<String, Long>(input) {
 
     private fun register(data: String) = data.substringAfterLast(" ").toInt()
 
-    val config = transform(input)
-
-    override fun solvePart1(): String {
+    override fun part1(input: String): String {
+        val config = transform(input)
         val output = mutableListOf<Int>()
 
         var A = config.A
@@ -82,7 +81,8 @@ class Day17(input: String) : AocDay<String, Long>(input) {
         return output.joinToString(separator = ",")
     }
 
-    override fun solvePart2(): Long {
+    override fun part2(input: String): Long {
+        val config = transform(input)
         val program = config.program
 
         var A = 0L
@@ -157,3 +157,5 @@ class Day17(input: String) : AocDay<String, Long>(input) {
         }
     }
 }
+
+fun main(args: Array<String>) = Day17.run(args)

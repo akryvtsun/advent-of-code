@@ -1,101 +1,98 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 import java.util.PriorityQueue
 
 typealias Keypad = Map<Char, Point>
 typealias Grid<T> = Map<Point, T>
 
-class Day21(input: String) : AocDay<Int, Long>(input) {
+object Day21 : Puzzle<Int, Long>(2024, 21, "Keypad Conundrum") {
 
-    companion object {
-        val NORTH = Point(-1, 0)
-        val EAST = Point(0, 1)
-        val SOUTH = Point(1, 0)
-        val WEST = Point(0, -1)
+    val NORTH = Point(-1, 0)
+    val EAST = Point(0, 1)
+    val SOUTH = Point(1, 0)
+    val WEST = Point(0, -1)
 
-        enum class Direction(val c: Char, val delta: Point) {
-            UP('^', Point(-1, 0)),
-            RIGHT('>', Point(0, 1)),
-            DOWN('v', Point(1, 0)),
-            LEFT('<', Point(0, -1));
-        }
+    enum class Direction(val c: Char, val delta: Point) {
+        UP('^', Point(-1, 0)),
+        RIGHT('>', Point(0, 1)),
+        DOWN('v', Point(1, 0)),
+        LEFT('<', Point(0, -1));
+    }
 
-        val numericKeypad = buildMap {
-            put('7', Point(0, 0)); put('8', Point(0, 1)); put('9', Point(0, 2))
-            put('4', Point(1, 0)); put('5', Point(1, 1)); put('6', Point(1, 2))
-            put('1', Point(2, 0)); put('2', Point(2, 1)); put('3', Point(2, 2))
-            put('0', Point(3, 1)); put('A', Point(3, 2))
-        }
+    val numericKeypad = buildMap {
+        put('7', Point(0, 0)); put('8', Point(0, 1)); put('9', Point(0, 2))
+        put('4', Point(1, 0)); put('5', Point(1, 1)); put('6', Point(1, 2))
+        put('1', Point(2, 0)); put('2', Point(2, 1)); put('3', Point(2, 2))
+        put('0', Point(3, 1)); put('A', Point(3, 2))
+    }
 
-        val directionalKeypad = buildMap {
-            put('^', Point(0, 1)); put('A', Point(0, 2))
-            put('<', Point(1, 0)); put('v', Point(1, 1)); put('>', Point(1, 2))
-        }
+    val directionalKeypad = buildMap {
+        put('^', Point(0, 1)); put('A', Point(0, 2))
+        put('<', Point(1, 0)); put('v', Point(1, 1)); put('>', Point(1, 2))
+    }
 
-        private fun findPaths(begin: Point, end: Point, keypad: Map<Char, Point>): Set<String> {
-            val paths = mutableSetOf<String>()
-            var minLength = Int.MAX_VALUE
+    private fun findPaths(begin: Point, end: Point, keypad: Map<Char, Point>): Set<String> {
+        val paths = mutableSetOf<String>()
+        var minLength = Int.MAX_VALUE
 
-            val queue = PriorityQueue<Pair<Point, String>>(compareBy { it.second.length })
-            queue.add(begin to "")
-            while (true) {
-                val (pos, path) = queue.remove()
-                if (pos == end) {
-                    if (minLength >= path.length) {
-                        minLength = path.length
-                        paths += path + 'A'
-                    } else
-                        return paths
-                }
-                val next = Direction.entries
-                    .map { pos + it.delta to path + it.c }
-                    .filter { (nextPos, _) -> keypad.containsValue(nextPos) }
-                queue.addAll(next)
+        val queue = PriorityQueue<Pair<Point, String>>(compareBy { it.second.length })
+        queue.add(begin to "")
+        while (true) {
+            val (pos, path) = queue.remove()
+            if (pos == end) {
+                if (minLength >= path.length) {
+                    minLength = path.length
+                    paths += path + 'A'
+                } else
+                    return paths
             }
-        }
-
-        private fun cartesian(lists: List<Set<String>>): List<List<String>> {
-            return lists.fold(listOf(listOf())) { acc, set ->
-                acc.flatMap { combination ->
-                    set.map { element -> combination + element }
-                }
-            }
-        }
-
-        private fun keypadPaths(code: String, keypad: Map<Char, Point>): Set<String> {
-            val paths = "A$code"
-                .zipWithNext()
-                .map { (start, stop) ->
-                    val begin = keypad[start]!!
-                    val end = keypad[stop]!!
-                    findPaths(begin, end, keypad)
-                }
-            return cartesian(paths).map { it.joinToString(separator = "") }.toSet()
-        }
-
-        fun keypadPaths(codes: Set<String>, keypad: Map<Char, Point>): Set<String> {
-            val pq = PriorityQueue<String>(compareBy { it.length })
-            pq.addAll(codes.flatMap { keypadPaths(it, keypad) })
-            val minPathLength = pq.element().length
-            return pq.filter { it.length == minPathLength }.toSet()
-        }
-
-        fun shortestPath(code: String): String {
-            var paths = keypadPaths(setOf(code), numericKeypad)
-            repeat(2) {
-                paths = keypadPaths(paths, directionalKeypad)
-            }
-            return paths.first()
+            val next = Direction.entries
+                .map { pos + it.delta to path + it.c }
+                .filter { (nextPos, _) -> keypad.containsValue(nextPos) }
+            queue.addAll(next)
         }
     }
 
-    val pads = input.lines()
+    private fun cartesian(lists: List<Set<String>>): List<List<String>> {
+        return lists.fold(listOf(listOf())) { acc, set ->
+            acc.flatMap { combination ->
+                set.map { element -> combination + element }
+            }
+        }
+    }
+
+    private fun keypadPaths(code: String, keypad: Map<Char, Point>): Set<String> {
+        val paths = "A$code"
+            .zipWithNext()
+            .map { (start, stop) ->
+                val begin = keypad[start]!!
+                val end = keypad[stop]!!
+                findPaths(begin, end, keypad)
+            }
+        return cartesian(paths).map { it.joinToString(separator = "") }.toSet()
+    }
+
+    fun keypadPaths(codes: Set<String>, keypad: Map<Char, Point>): Set<String> {
+        val pq = PriorityQueue<String>(compareBy { it.length })
+        pq.addAll(codes.flatMap { keypadPaths(it, keypad) })
+        val minPathLength = pq.element().length
+        return pq.filter { it.length == minPathLength }.toSet()
+    }
+
+    fun shortestPath(code: String): String {
+        var paths = keypadPaths(setOf(code), numericKeypad)
+        repeat(2) {
+            paths = keypadPaths(paths, directionalKeypad)
+        }
+        return paths.first()
+    }
 
     private fun complexity(pad: String, seq: String) =
         pad.substringBefore('A').toInt() * seq.length
 
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
+        val pads = input.lines()
         return pads.sumOf { complexity(it, shortestPath(it)) }
     }
 
@@ -162,7 +159,10 @@ class Day21(input: String) : AocDay<Int, Long>(input) {
         .zipWithNext { a, b -> State(a, b, depth).solve(first) }
         .sum()
 
-    override fun solvePart2(): Long {
+    override fun part2(input: String): Long {
+        val pads = input.lines()
         return pads.sumOf { it.sizeOfCommands(25) * it.substringBefore('A').toInt() }
     }
 }
+
+fun main(args: Array<String>) = Day21.run(args)

@@ -1,12 +1,12 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import java.util.concurrent.atomic.AtomicInteger
 
-class Day06(input: String): AocDay<Int, Int>(input) {
+object Day06 : Puzzle<Int, Int>(2024, 6, "Guard Gallivant") {
 
     enum class Direction(val dy: Int, val dx: Int) {
         UP(-1, 0),
@@ -24,9 +24,8 @@ class Day06(input: String): AocDay<Int, Int>(input) {
         }
     }
 
-    val map: List<StringBuilder> = input.lines().map { StringBuilder(it) }
-
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
+        val map: List<StringBuilder> = input.lines().map { StringBuilder(it) }
         var x = 0
         var y = 0
         map.forEachIndexed() { i, row ->
@@ -60,7 +59,7 @@ class Day06(input: String): AocDay<Int, Int>(input) {
         }
     }
 
-    override fun solvePart2(): Int {
+    override fun part2(input: String): Int {
 
         data class Position(val y: Int, val x: Int) {
             fun move(dir: Direction) = Position(y + dir.dy, x + dir.dx)
@@ -112,3 +111,5 @@ class Day06(input: String): AocDay<Int, Int>(input) {
         return count.get()
     }
 }
+
+fun main(args: Array<String>) = Day06.run(args)

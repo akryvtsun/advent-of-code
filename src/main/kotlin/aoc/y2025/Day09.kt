@@ -1,14 +1,14 @@
 package aoc.y2025
 
-import aoc.AocDay
+import aoc.Puzzle
 import kotlin.math.max
 import kotlin.math.min
 
-class Day09(input: String) : AocDay<Long, Long>(input) {
+object Day09 : Puzzle<Long, Long>(2025, 9, "Movie Theater") {
 
     data class Point2d(val x: Int, val y: Int)
 
-    val points = input.lines()
+    private fun points(input: String) = input.lines()
         .map {
             it.split(",")
                 .map(String::toInt)
@@ -48,7 +48,7 @@ class Day09(input: String) : AocDay<Long, Long>(input) {
             innerMax > outerMin && innerMin < outerMax
     }
 
-    override fun solvePart1(): Long = points.pairs()
+    override fun part1(input: String): Long = points(input).pairs()
         .map { (p1, p2) -> Rect(p1, p2) }
         .maxOf(Rect::square)
 
@@ -72,7 +72,8 @@ class Day09(input: String) : AocDay<Long, Long>(input) {
             }
     }
 
-    override fun solvePart2(): Long {
+    override fun part2(input: String): Long {
+        val points = points(input)
 
         val hull = (points + points.first()).zipWithNext(::Line)
 
@@ -103,3 +104,5 @@ class Day09(input: String) : AocDay<Long, Long>(input) {
             .maxOf(Rect::square)
     }
 }
+
+fun main(args: Array<String>) = Day09.run(args)

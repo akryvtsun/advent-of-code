@@ -1,16 +1,16 @@
 package aoc.y2024
 
-import aoc.AocDay
+import aoc.Puzzle
 import kotlin.math.abs
 import kotlin.math.sign
 
-class Day02(input: String) : AocDay<Int, Int>(input) {
+object Day02 : Puzzle<Int, Int>(2024, 2, "Red-Nosed Reports") {
 
     private fun transform(input: String) =
         input.lines()
             .map { it.split(" ").map(String::toInt) }
 
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
         val paths = transform(input)
         return paths.count { isSafe(it) }
     }
@@ -27,7 +27,7 @@ class Day02(input: String) : AocDay<Int, Int>(input) {
 
     private fun isSafeStep(step: Int) = abs(step) in 1..3
 
-    override fun solvePart2(): Int {
+    override fun part2(input: String): Int {
         val paths = transform(input)
         return paths.count { isSafe2(it) }
     }
@@ -46,3 +46,5 @@ class Day02(input: String) : AocDay<Int, Int>(input) {
             return true
     }
 }
+
+fun main(args: Array<String>) = Day02.run(args)

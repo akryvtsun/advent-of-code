@@ -1,9 +1,14 @@
 package aoc.y2024
 
+import aoc.Puzzle
 import java.util.PriorityQueue
 import kotlin.math.absoluteValue
 
-class Day18(input: String) {
+/** Coordinates range from 0 to [size]; part 1 simulates the first [bytes] bytes (the example uses 6 and 12). */
+class Day18(
+    val size: Int = 70,
+    val bytes: Int = 1024,
+) : Puzzle<Int, String>(2024, 18, "RAM Run") {
 
     enum class Direction(val delta: Point) {
         UP(Point(-1, 0)),
@@ -19,10 +24,11 @@ class Day18(input: String) {
         }
     }
 
-    val bytes = transform(input)
+    private val height get() = size + 1
+    private val width get() = size + 1
 
-    fun solvePart1(length: Int, height: Int, width: Int): Int {
-        val brokenCells = bytes.take(length).toSet()
+    override fun part1(input: String): Int {
+        val brokenCells = transform(input).take(bytes).toSet()
         val begin = Point(0, 0)
         val end = Point(height-1, width-1)
 
@@ -43,7 +49,8 @@ class Day18(input: String) {
         }
     }
 
-    fun solvePart2(height: Int, width: Int): Point {
+    override fun part2(input: String): String {
+        val fallen = transform(input)
         val begin = Point(0, 0)
         val end = Point(height-1, width-1)
 
@@ -66,12 +73,14 @@ class Day18(input: String) {
             }
         }
 
-        return (1..bytes.size)
-            .map(bytes::take)
+        return (1..fallen.size)
+            .map(fallen::take)
             .binarySearch {
                 if (isExitReachable(it.toSet())) -1 else 1
             }
-            .let { bytes[it.absoluteValue - 1] }
-            .let { (y, x) -> Point(x, y) }
+            .let { fallen[it.absoluteValue - 1] }
+            .let { (y, x) -> "$x,$y" }
     }
 }
+
+fun main(args: Array<String>) = Day18().run(args)

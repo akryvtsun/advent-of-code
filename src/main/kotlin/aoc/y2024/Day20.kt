@@ -1,5 +1,6 @@
 package aoc.y2024
 
+import aoc.Puzzle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -8,7 +9,10 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.abs
 
-class Day20(private val input: String) {
+/** Counts cheats that save at least [minSaving] picoseconds. */
+class Day20(
+    val minSaving: Int = 100,
+) : Puzzle<Int, Int>(2024, 20, "Race Condition") {
 
     enum class Direction(val delta: Point) {
         UP(Point(-1,0)),
@@ -44,7 +48,7 @@ class Day20(private val input: String) {
         }
     }
 
-    fun solvePart1(threshold: Int): Int {
+    override fun part1(input: String): Int {
         // transform input
         val data = input.lines()
         val height = data.size
@@ -74,8 +78,8 @@ class Day20(private val input: String) {
                     launch {
                         // remove each of nearby walls and calc new min times
                         val time = passBoard(begin!!, end!!, walls - it)
-                        // count if current min time - reference min time >= threshold
-                        if (referenceTime - time >= threshold) {
+                        // count if current min time - reference min time >= minSaving
+                        if (referenceTime - time >= minSaving) {
                             count.incrementAndGet()
                         }
                     }
@@ -84,7 +88,7 @@ class Day20(private val input: String) {
         return count.get()
     }
 
-    fun solvePart2(threshold: Int): Int {
+    override fun part2(input: String): Int {
         val cheatLen = 20
 
         // transform input
@@ -126,7 +130,7 @@ class Day20(private val input: String) {
                                     val cheatEndPos = cheatStartPos + Point(dy, dx)
                                     if (isInField(cheatEndPos) && cheatEndPos !in walls) {
                                         val time = memo.computeIfAbsent(cheatEndPos) { passBoard(cheatEndPos, end!!, walls) }
-                                        if (referenceTime - (i + radius + time) >= threshold) {
+                                        if (referenceTime - (i + radius + time) >= minSaving) {
                                             count.incrementAndGet()
                                         }
                                     }
@@ -141,3 +145,5 @@ class Day20(private val input: String) {
         return count.get()
     }
 }
+
+fun main(args: Array<String>) = Day20().run(args)

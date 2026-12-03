@@ -1,8 +1,8 @@
 package aoc.y2025
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day01(input: String) : AocDay<Int, Int>(input) {
+object Day01 : Puzzle<Int, Int>(2025, 1, "Secret Entrance") {
 
     enum class Direction {
         LEFT, RIGHT;
@@ -23,7 +23,7 @@ class Day01(input: String) : AocDay<Int, Int>(input) {
             .map { Direction.of(it[0]) to it.substring(1).toInt() }
             .map { Rotation(it.first, it.second) }
 
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
         val rotations = transform(input)
         var position = 50
         var count = 0
@@ -47,7 +47,7 @@ class Day01(input: String) : AocDay<Int, Int>(input) {
     }
 
     // password method 0x434C49434B
-    override fun solvePart2(): Int {
+    override fun part2(input: String): Int {
         var position = 50
         var count = 0
         // no input transformation not data classes - the simplest solution
@@ -64,3 +64,4 @@ class Day01(input: String) : AocDay<Int, Int>(input) {
     }
 }
 
+fun main(args: Array<String>) = Day01.run(args)

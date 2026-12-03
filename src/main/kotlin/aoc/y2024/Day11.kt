@@ -1,12 +1,14 @@
 package aoc.y2024
 
-class Day11(input: String) {
+import aoc.Puzzle
 
-    val stones = input.split(" ").map { it.toLong() }
+object Day11 : Puzzle<Int, Long>(2024, 11, "Plutonian Pebbles") {
 
-    fun solvePart1(blinks: Int): Int {
-        var state = stones
-        repeat(blinks) {
+    private fun stones(input: String) = input.split(" ").map { it.toLong() }
+
+    override fun part1(input: String): Int {
+        var state = stones(input)
+        repeat(25) {
             state = blink(state)
         }
         return state.size
@@ -28,11 +30,11 @@ class Day11(input: String) {
         }
     }
 
-    fun solvePart2(blinks: Int): Long {
-        var state = stones.groupingBy { it }.eachCount()
+    override fun part2(input: String): Long {
+        var state = stones(input).groupingBy { it }.eachCount()
             .map { it.key to it.value.toLong() }
             .toMap()
-        repeat(blinks) {
+        repeat(75) {
             state = blink2(state)
         }
         return state.values.sumOf { it }
@@ -68,3 +70,5 @@ class Day11(input: String) {
         this[stone] = oldCount + count
     }
 }
+
+fun main(args: Array<String>) = Day11.run(args)

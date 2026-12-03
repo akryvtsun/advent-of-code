@@ -1,8 +1,8 @@
 package aoc.y2023
 
-import aoc.AocDay
+import aoc.Puzzle
 
-class Day01(input: String): AocDay<Int, Int>(input) {
+object Day01 : Puzzle<Int, Int>(2023, 1, "Trebuchet?!") {
 
     val digiMap = mapOf(
         "zero" to 0,
@@ -17,7 +17,7 @@ class Day01(input: String): AocDay<Int, Int>(input) {
         "nine" to 9,
     )
 
-    override fun solvePart1(): Int {
+    override fun part1(input: String): Int {
         return input.lines()
             .map { line ->
                 val first = line.first { it.isDigit() }
@@ -27,7 +27,7 @@ class Day01(input: String): AocDay<Int, Int>(input) {
             .sumOf { it.toInt() }
     }
 
-    override fun solvePart2(): Int {
+    override fun part2(input: String): Int {
         return input.lines()
             .sumOf { line ->
                 val nums = numbers(line)
@@ -52,3 +52,5 @@ class Day01(input: String): AocDay<Int, Int>(input) {
         }
     }
 }
+
+fun main(args: Array<String>) = Day01.run(args)

@@ -1,74 +1,45 @@
 package aoc.y2024
 
-import org.assertj.core.api.Assertions.assertThat
-import org.junit.jupiter.api.DisplayName
-import org.junit.jupiter.params.ParameterizedTest
-import org.junit.jupiter.params.provider.Arguments.arguments
-import org.junit.jupiter.params.provider.MethodSource
+import aoc.PuzzleTest
 
-@DisplayName("Day 23: LAN Party")
-class Day23Test {
-    companion object {
-        val testInput = """
-            kh-tc
-            qp-kh
-            de-cg
-            ka-co
-            yn-aq
-            qp-ub
-            cg-tb
-            vc-aq
-            tb-ka
-            wh-tc
-            yn-cg
-            kh-ub
-            ta-co
-            de-co
-            tc-td
-            tb-wq
-            wh-td
-            ta-ka
-            td-qp
-            aq-cg
-            wq-ub
-            ub-vc
-            de-ta
-            wq-aq
-            wq-vc
-            wh-yn
-            ka-de
-            kh-ta
-            co-tc
-            wh-qp
-            tb-vc
-            td-yn
-        """.trimIndent()
+class Day23Test : PuzzleTest<Int, String>(Day23) {
+    private val testInput = """
+        kh-tc
+        qp-kh
+        de-cg
+        ka-co
+        yn-aq
+        qp-ub
+        cg-tb
+        vc-aq
+        tb-ka
+        wh-tc
+        yn-cg
+        kh-ub
+        ta-co
+        de-co
+        tc-td
+        tb-wq
+        wh-td
+        ta-ka
+        td-qp
+        aq-cg
+        wq-ub
+        ub-vc
+        de-ta
+        wq-aq
+        wq-vc
+        wh-yn
+        ka-de
+        kh-ta
+        co-tc
+        wh-qp
+        tb-vc
+        td-yn
+    """.trimIndent()
 
-
-        @JvmStatic
-        fun part1Data() = listOf(
-            arguments(testInput, 7)
-        )
-
-        @JvmStatic
-        fun part2Data() = listOf(
-            arguments(testInput, "co,de,ka,ta")
-        )
-    }
-
-    @ParameterizedTest
-    @MethodSource("part1Data")
-    fun part1Test(input: String, result: Long) {
-        assertThat(
-            Day23.part1(input)
-        ).isEqualTo(result)
-    }
-
-    @ParameterizedTest
-    @MethodSource("part2Data")
-    fun part2Test(input: String, result: String) {
-        assertThat(
-            Day23.part2(input)
-        ).isEqualTo(result)
+    init {
+        part1(testInput, 7)
+        part2(testInput, "co,de,ka,ta")
     }
 }

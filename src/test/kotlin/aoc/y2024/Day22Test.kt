@@ -1,41 +1,27 @@
 package aoc.y2024
 
-import org.assertj.core.api.Assertions.assertThat
-import org.junit.jupiter.api.DisplayName
-import org.junit.jupiter.params.ParameterizedTest
-import org.junit.jupiter.params.provider.Arguments.arguments
-import org.junit.jupiter.params.provider.MethodSource
-import kotlin.test.Test
+import aoc.PuzzleTest
+import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
-@DisplayName("Day 22: Monkey Market")
-class Day22Test {
+class Day22Test : PuzzleTest<Long, Long>(Day22) {
+    private val testInput1 = """
+        1
+        10
+        100
+        2024
+    """.trimIndent()
 
-    companion object {
-        val testInput1 = """
-            1
-            10
-            100
-            2024
-        """.trimIndent()
+    private val testInput2 = """
+        1
+        2
+        3
+        2024
+    """.trimIndent()
 
-
-        @JvmStatic
-        fun part1Data() = listOf(
-            arguments(testInput1, 37327623)
-        )
-
-        val testInput2 = """
-            1
-            2
-            3
-            2024
-        """.trimIndent()
-
-        @JvmStatic
-        fun part2Data() = listOf(
-            arguments(testInput2, 23)
-        )
+    init {
+        part1(testInput1, 37327623)
+        part2(testInput2, 23)
     }
 
     @Test
@@ -51,21 +37,5 @@ class Day22Test {
                 12683156, 11100544, 12249484, 7753432, 5908254),
             secrets
         )
-    }
-
-    @ParameterizedTest
-    @MethodSource("part1Data")
-    fun part1Test(input: String, result: Long) {
-        assertThat(
-            Day22.part1(input)
-        ).isEqualTo(result)
-    }
-
-    @ParameterizedTest
-    @MethodSource("part2Data")
-    fun part2Test(input: String,result: Long) {
-        assertThat(
-            Day22.part2(input)
-        ).isEqualTo(result)
     }
 }

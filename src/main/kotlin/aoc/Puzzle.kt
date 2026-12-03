@@ -11,4 +11,15 @@ abstract class Puzzle<A, B>(val year: Int, val day: Int, val title: String) {
     abstract fun part2(input: String): B
 
     fun run(args: Array<String>) = Runner.run(this, args)
+
+    override fun toString() = "Day $day: $title ($year)"
+
+    companion object {
+        /** A Kotlin `object` exposes its instance as INSTANCE; a parameterized day has a no-arg constructor. */
+        fun of(cls: Class<*>): Puzzle<*, *> =
+            runCatching { cls.getField("INSTANCE").get(null) }
+                .getOrElse { cls.getDeclaredConstructor().newInstance() } as Puzzle<*, *>
+
+        fun of(year: Int, day: Int): Puzzle<*, *> = of(Class.forName("aoc.y$year.Day%02d".format(day)))
+    }
 }

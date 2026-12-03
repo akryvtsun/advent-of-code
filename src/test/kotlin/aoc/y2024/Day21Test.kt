@@ -1,29 +1,16 @@
 package aoc.y2024
 
-import org.assertj.core.api.Assertions.assertThat
-import org.junit.jupiter.api.DisplayName
-import org.junit.jupiter.params.ParameterizedTest
-import org.junit.jupiter.params.provider.Arguments
-import org.junit.jupiter.params.provider.Arguments.arguments
-import org.junit.jupiter.params.provider.MethodSource
+import aoc.PuzzleTest
 import aoc.y2024.Day21.directionalKeypad
 import aoc.y2024.Day21.numericKeypad
-import kotlin.test.Test
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.Arguments
+import org.junit.jupiter.params.provider.MethodSource
 import kotlin.test.assertEquals
 
-@DisplayName("Day 21: Keypad Conundrum")
-class Day21Test {
-
+class Day21Test : PuzzleTest<Int, Long>(Day21) {
     companion object {
-        val testInput = """
-            029A
-            980A
-            179A
-            456A
-            379A
-        """.trimIndent()
-
-
         @JvmStatic
         fun paths() = listOf(
             Arguments.of("029A", "<vA<AA>>^AvAA<^A>A<v<A>>^AvA^A<vA>^A<v<A>^A>AAvA^A<v<A>A>^AAAvA<^A>A"),
@@ -32,11 +19,18 @@ class Day21Test {
             Arguments.of("456A", "<v<A>>^AA<vA<A>>^AAvAA<^A>A<vA>^A<A>A<vA>^A<A>A<v<A>A>^AAvA<^A>A"),
             Arguments.of("379A", "<v<A>>^AvA^A<vA<AA>>^AAvA<^A>AAvA^A<vA>^AA<A>A<v<A>A>^AAAvA<^A>A"),
         )
+    }
 
-        @JvmStatic
-        fun part1Data() = listOf(
-            arguments(testInput, 126384)
-        )
+    private val testInput = """
+        029A
+        980A
+        179A
+        456A
+        379A
+    """.trimIndent()
+
+    init {
+        part1(testInput, 126384)
     }
 
     @Test
@@ -61,13 +55,5 @@ class Day21Test {
     @MethodSource("paths")
     fun `should successfully find shortest path`(code: String, path: String) {
         assertEquals(path.length, Day21.shortestPath(code).length)
-    }
-
-    @ParameterizedTest
-    @MethodSource("part1Data")
-    fun part1Test(input: String, result: Int) {
-        assertThat(
-            Day21.part1(input)
-        ).isEqualTo(result)
     }
 }

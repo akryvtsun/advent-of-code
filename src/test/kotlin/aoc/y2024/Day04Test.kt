@@ -1,86 +1,52 @@
 package aoc.y2024
 
-import org.assertj.core.api.Assertions.assertThat
-import org.junit.jupiter.api.DisplayName
-import org.junit.jupiter.params.ParameterizedTest
-import org.junit.jupiter.params.provider.Arguments
-import org.junit.jupiter.params.provider.Arguments.arguments
-import org.junit.jupiter.params.provider.MethodSource
+import aoc.PuzzleTest
 
-@DisplayName("Day 4: Ceres Search")
-class Day04Test {
-    companion object {
+class Day04Test : PuzzleTest<Int, Int>(Day04) {
+    private val small = """
+        ..X...
+        .SAMX.
+        .A..A.
+        XMAS.S
+        .X....
+    """.trimIndent()
 
-        @JvmStatic
-        fun part1Data(): List<Arguments> {
-            val ex1 = """
-                ..X...
-                .SAMX.
-                .A..A.
-                XMAS.S
-                .X....
-            """.trimIndent()
+    private val large = """
+        MMMSXXMASM
+        MSAMXMSMSA
+        AMXSXMAAMM
+        MSAMASMSMX
+        XMASAMXAMM
+        XXAMMXXAMA
+        SMSMSASXSS
+        SAXAMASAAA
+        MAMMMXMMMM
+        MXMXAXMASX
+    """.trimIndent()
 
-            val ex2 = """
-                MMMSXXMASM
-                MSAMXMSMSA
-                AMXSXMAAMM
-                MSAMASMSMX
-                XMASAMXAMM
-                XXAMMXXAMA
-                SMSMSASXSS
-                SAXAMASAAA
-                MAMMMXMMMM
-                MXMXAXMASX
-            """.trimIndent()
+    private val smallX = """
+        M.S
+        .A.
+        M.S
+    """.trimIndent()
 
-            return listOf(
-                arguments(ex1, 4),
-                arguments(ex2, 18)
-            )
-        }
+    private val largeX = """
+        .M.S......
+        ..A..MSMS.
+        .M.S.MAA..
+        ..A.ASMSM.
+        .M.S.M....
+        ..........
+        S.S.S.S.S.
+        .A.A.A.A..
+        M.M.M.M.M.
+        ..........
+    """.trimIndent()
 
-        @JvmStatic
-        fun part2Data(): List<Arguments> {
-            val ex1 = """
-                M.S
-                .A.
-                M.S
-            """.trimIndent()
-
-            val ex2 = """
-                .M.S......
-                ..A..MSMS.
-                .M.S.MAA..
-                ..A.ASMSM.
-                .M.S.M....
-                ..........
-                S.S.S.S.S.
-                .A.A.A.A..
-                M.M.M.M.M.
-                ..........
-            """.trimIndent()
-
-            return listOf(
-                arguments(ex1, 1),
-                arguments(ex2, 9)
-            )
-        }
-    }
-
-    @ParameterizedTest
-    @MethodSource("part1Data")
-    fun part1Test(input: String, result: Int) {
-        assertThat(
-            Day04.part1(input)
-        ).isEqualTo(result)
-    }
-
-    @ParameterizedTest
-    @MethodSource("part2Data")
-    fun part2Test(input: String, result: Int) {
-        assertThat(
-            Day04.part2(input)
-        ).isEqualTo(result)
+    init {
+        part1(small, 4)
+        part1(large, 18)
+        part2(smallX, 1)
+        part2(largeX, 9)
     }
 }

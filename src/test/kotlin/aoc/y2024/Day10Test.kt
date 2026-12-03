@@ -1,38 +1,25 @@
 package aoc.y2024
 
-import org.assertj.core.api.Assertions
-import org.assertj.core.api.Assertions.assertThat
-import org.junit.jupiter.api.DisplayName
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.params.ParameterizedTest
-import org.junit.jupiter.params.provider.Arguments.arguments
-import org.junit.jupiter.params.provider.MethodSource
+import aoc.PuzzleTest
 import aoc.y2024.Day10.getScore
+import org.assertj.core.api.Assertions.assertThat
+import org.junit.jupiter.api.Test
 
-@DisplayName("Day 10: Hoof It")
-class Day10Test {
-    companion object {
-        val testInput = """
-            89010123
-            78121874
-            87430965
-            96549874
-            45678903
-            32019012
-            01329801
-            10456732
-        """.trimIndent()
+class Day10Test : PuzzleTest<Int, Int>(Day10) {
+    private val testInput = """
+        89010123
+        78121874
+        87430965
+        96549874
+        45678903
+        32019012
+        01329801
+        10456732
+    """.trimIndent()
 
-
-        @JvmStatic
-        fun part1Data() = listOf(
-            arguments(testInput, 36)
-        )
-
-        @JvmStatic
-        fun part2Data() = listOf(
-            arguments(testInput, 81)
-        )
+    init {
+        part1(testInput, 36)
+        part2(testInput, 81)
     }
 
     @Test
@@ -83,21 +70,5 @@ class Day10Test {
             .isEqualTo(1)
         assertThat(data.getScore(Day10.Point(6, 5)))
             .isEqualTo(2)
-    }
-
-    @ParameterizedTest
-    @MethodSource("part1Data")
-    fun part1Test(input: String, result: Long) {
-        Assertions.assertThat(
-            Day10.part1(input)
-        ).isEqualTo(result)
-    }
-
-    @ParameterizedTest
-    @MethodSource("part2Data")
-    fun part2Test(input: String, result: Long) {
-        assertThat(
-            Day10.part2(input)
-        ).isEqualTo(result)
     }
 }

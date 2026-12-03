@@ -8,5 +8,5 @@ class TaskData(
     fun asLines() = getFile().readLines()
 
     private fun getFile() =
-        File("src/test/resources/year_$year/day_${String.format("%02d", task)}_data.txt")
+        File("data/$year/day${String.format("%02d", task)}.txt")
 }
